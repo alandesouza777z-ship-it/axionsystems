@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axion Systems — Sistemas, IA e Automações para Empresas</title>
+  <meta name="description" content="A Axion Systems cria sistemas, plataformas, automações e soluções com IA para empresas que querem escalar com tecnologia." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #050711;
+      --bg2: #090e1d;
+      --panel: rgba(255,255,255,.066);
+      --panel2: rgba(255,255,255,.105);
+      --line: rgba(255,255,255,.12);
+      --text: #f7f9ff;
+      --muted: #aab4c8;
+      --blue: #44a9ff;
+      --cyan: #52f4ff;
+      --violet: #18d5ff;
+      --green: #31ffb0;
+      --shadow: 0 26px 90px rgba(0,0,0,.42);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(68,169,255,.28), transparent 30%),
+        radial-gradient(circle at 86% 15%, rgba(24,213,255,.16), transparent 31%),
+        radial-gradient(circle at 55% 90%, rgba(49,255,176,.12), transparent 35%),
+        linear-gradient(180deg, #050711 0%, #080d1a 52%, #050711 100%);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px);
+      background-size: 76px 76px;
+      mask-image: radial-gradient(circle at top, black, transparent 78%);
+      pointer-events: none;
+    }
+
+    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5,7,17,.68);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.075);
+    }
+
+    .nav {
+      min-height: 76px;
+    }
+    .header-shell {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 14px;
+      border-left: 1px solid rgba(255,255,255,.06);
+      border-right: 1px solid rgba(255,255,255,.06);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 250px;
+    }
+
+    .brand-logo-box {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 16px 40px rgba(68,169,255,.20), inset 0 0 0 1px rgba(255,255,255,.05);
+      overflow: hidden;
+    }
+
+    .brand-logo-box img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: contain;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.045);
+      border-radius: 999px;
+    }
+
+    .nav-center a {
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-center a:hover {
+      background: rgba(255,255,255,.07);
+    }
+
+    .hero-card {
+      perspective: 1200px;
+    }
+
+    .scene-3d {
+      position: absolute;
+      inset: 22px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 18%, rgba(82,244,255,.14), transparent 30%), rgba(5,8,15,.68);
+      border: 1px solid rgba(255,255,255,.10);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .scene-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+    }
+
+    .scene-orb {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      left: 50%;
+      top: 44%;
+      transform: translate3d(-50%, -50%, 80px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fff, var(--cyan) 12%, var(--blue) 34%, #18d5ff 62%, rgba(24,213,255,.14) 72%, transparent 74%);
+      box-shadow: 0 0 80px rgba(82,244,255,.32), inset -22px -28px 55px rgba(0,0,0,.28), inset 18px 18px 38px rgba(255,255,255,.20);
+      animation: floatOrb 4.4s ease-in-out infinite;
+    }
+
+    .scene-ring {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      border: 1px solid rgba(82,244,255,.28);
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      animation: spinRing 12s linear infinite;
+    }
+
+    .ring-1 { width: 310px; height: 310px; margin-left: -155px; margin-top: -155px; transform: rotateX(68deg) rotateZ(12deg); }
+    .ring-2 { width: 380px; height: 380px; margin-left: -190px; margin-top: -190px; transform: rotateX(72deg) rotateY(28deg); animation-duration: 18s; border-color: rgba(49,255,176,.18); }
+
+    .glass-panel {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 70px rgba(0,0,0,.32);
+      border-radius: 22px;
+      transform-style: preserve-3d;
+    }
+
+    .panel-main {
+      left: 34px;
+      right: 34px;
+      bottom: 34px;
+      padding: 22px;
+      transform: translateZ(110px);
+    }
+
+    .panel-main strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .panel-main span { color: var(--muted); line-height: 1.55; }
+
+    .mini-panel {
+      width: 150px;
+      padding: 14px;
+      font-weight: 900;
+      color: white;
+    }
+
+    .mini-panel small {
+      display: block;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .mini-1 { left: 34px; top: 38px; transform: translateZ(130px) rotateY(-9deg); }
+    .mini-2 { right: 34px; top: 92px; transform: translateZ(150px) rotateY(10deg); }
+    .mini-3 { left: 54px; top: 240px; transform: translateZ(115px) rotateY(-12deg); }
+
+    .cube {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      right: 72px;
+      bottom: 185px;
+      transform-style: preserve-3d;
+      animation: cubeFloat 5s ease-in-out infinite;
+    }
+
+    .cube span {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(82,244,255,.28);
+      background: rgba(82,244,255,.07);
+      box-shadow: inset 0 0 18px rgba(82,244,255,.08);
+    }
+
+    .cube span:nth-child(1) { transform: translateZ(37px); }
+    .cube span:nth-child(2) { transform: rotateY(90deg) translateZ(37px); }
+    .cube span:nth-child(3) { transform: rotateX(90deg) translateZ(37px); }
+
+    @keyframes floatOrb { 50% { transform: translate3d(-50%, -55%, 80px); } }
+    @keyframes spinRing { to { rotate: 360deg; } }
+    @keyframes cubeFloat { 0%,100% { transform: translateZ(150px) rotateX(-18deg) rotateY(28deg) translateY(0); } 50% { transform: translateZ(150px) rotateX(-18deg) rotateY(28deg) translateY(-18px); } }
+
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: contain;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font: 700 11px/1 Inter, sans-serif;
+      margin-top: 2px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    nav ul { list-style: none; display: flex; align-items: center; gap: 22px; padding: 0; margin: 0; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; transition: .2s ease; }
+    nav a:hover { color: white; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      color: white;
+      text-decoration: none;
+      font-weight: 850;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: rgba(82,244,255,.50); box-shadow: 0 18px 44px rgba(68,169,255,.18); }
+    .btn-primary { border: 0; background: linear-gradient(135deg, #1e9bff, #52f4ff); box-shadow: 0 20px 50px rgba(68,169,255,.24); }
+
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-items: center;
+      padding: 72px 0 58px;
+      position: relative;
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(82,244,255,.22);
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(82,244,255,.06);
+      font-weight: 850;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 18px var(--green); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { opacity: .35; transform: scale(1.4); } }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: .95;
+      margin: 0 0 22px;
+      letter-spacing: -3px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p { max-width: 650px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.65; margin: 0 0 30px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .trust-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .trust-pill { border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.045); border-radius: 999px; padding: 9px 12px; }
+
+    .hero-card {
+      position: relative;
+      min-height: 620px;
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+      transform-style: preserve-3d;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 50% 18%, rgba(82,244,255,.30), transparent 34%), radial-gradient(circle at 72% 62%, rgba(24,213,255,.18), transparent 36%);
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    .screen { position: absolute; inset: 22px; border-radius: 28px; background: rgba(5,8,15,.74); border: 1px solid rgba(255,255,255,.10); overflow: hidden; }
+    .screen-top { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 12px; font-weight: 850; text-transform: uppercase; letter-spacing: 1px; }
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.22); }
+    .dots span:nth-child(1) { background: #ff5f57; }
+    .dots span:nth-child(2) { background: #ffbd2e; }
+    .dots span:nth-child(3) { background: #28c840; }
+    .screen-body { padding: 22px; }
+
+    .creative-preview {
+      height: 270px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      position: relative;
+      margin-bottom: 16px;
+      background: #070b15;
+    }
+
+    .creative-preview img { width: 100%; height: 100%; object-fit: cover; opacity: .78; filter: saturate(.95) contrast(1.05) brightness(.80); }
+    .creative-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(5,8,15,.76)); }
+    .preview-copy { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; }
+    .preview-copy strong { display: block; font-size: 25px; line-height: 1.05; margin-bottom: 6px; }
+    .preview-copy span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .metric { border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 16px; background: rgba(255,255,255,.055); }
+    .metric strong { display: block; font-size: 28px; font-family: "Space Grotesk", sans-serif; }
+    .metric span { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+    section { padding: 88px 0; position: relative; }
+    .section-head { max-width: 760px; margin-bottom: 34px; }
+    .section-head.center { text-align: center; margin: 0 auto 42px; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.03; letter-spacing: -2px; margin: 0 0 16px; }
+    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.7; margin: 0; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card, .proof-card, .process-card { border: 1px solid rgba(255,255,255,.10); border-radius: var(--radius); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.045)); padding: 24px; box-shadow: 0 16px 50px rgba(0,0,0,.22); position: relative; overflow: hidden; transition: .25s ease; }
+    .service-card:hover, .proof-card:hover, .process-card:hover { transform: translateY(-6px); border-color: rgba(82,244,255,.24); }
+    .icon { width: 48px; height: 48px; border-radius: 17px; display: grid; place-items: center; background: rgba(82,244,255,.10); border: 1px solid rgba(82,244,255,.18); margin-bottom: 18px; font-size: 19px; font-weight: 900; color: var(--cyan); }
+    .service-card h3, .proof-card h3, .process-card h3 { margin: 0 0 10px; font-size: 21px; }
+    .service-card p, .proof-card p, .process-card p { color: var(--muted); line-height: 1.6; margin: 0; }
+
+    .marquee-wrap { overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 28px; background: rgba(255,255,255,.045); padding: 15px 0; margin-top: 30px; }
+    .marquee { display: flex; gap: 12px; width: max-content; animation: marquee 34s linear infinite; }
+    .tag { white-space: nowrap; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.10); color: var(--muted); background: rgba(0,0,0,.16); font-weight: 750; font-size: 14px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; align-items: center; }
+    .big-panel { border: 1px solid rgba(255,255,255,.10); border-radius: 36px; background: rgba(255,255,255,.055); padding: 30px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .feature-list { display: grid; gap: 12px; }
+    .feature { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); color: var(--muted); line-height: 1.45; }
+    .check { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(49,255,176,.14); color: var(--green); font-weight: 900; }
+    .feature strong { color: white; }
+
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step-number { color: var(--cyan); font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 800; margin-bottom: 10px; }
+
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .stars { color: #ffd166; letter-spacing: 3px; margin-bottom: 16px; }
+    .person { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: white; font-weight: 800; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #1e9bff, #52f4ff); font-size: 14px; }
+
+    .cta { padding: 100px 0; }
+    .cta-box { border-radius: 42px; background: radial-gradient(circle at 20% 0%, rgba(82,244,255,.20), transparent 34%), radial-gradient(circle at 85% 20%, rgba(24,213,255,.14), transparent 34%), linear-gradient(135deg, rgba(255,255,255,.105), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.12); padding: clamp(32px, 7vw, 72px); text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .cta-box h2 { max-width: 850px; margin: 0 auto 18px; }
+    .cta-box p { max-width: 720px; margin: 0 auto 30px; color: var(--muted); font-size: 19px; line-height: 1.7; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 34px 0; color: var(--muted); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .floating { position: fixed; right: 18px; bottom: 18px; z-index: 30; box-shadow: 0 18px 40px rgba(49,255,176,.20); }
+
+    @media (max-width: 950px) { nav ul { display: none; } .hero-grid, .split { grid-template-columns: 1fr; } .hero-card { min-height: 560px; } .cards, .proof-grid { grid-template-columns: 1fr 1fr; } .process { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .container { width: min(100% - 28px, 1180px); } .nav { height: 68px; } .nav > .btn { display: none; } .hero { padding-top: 48px; } h1 { letter-spacing: -1.8px; } .cards, .proof-grid, .process { grid-template-columns: 1fr; } .hero-actions .btn { width: 100%; } .hero-card { min-height: 520px; border-radius: 28px; } .screen { inset: 14px; } .metric-grid { grid-template-columns: 1fr; } .floating { left: 14px; right: 14px; bottom: 12px; width: calc(100% - 28px); } }
+  
+
+    /* ===== AXION EXTREME 3D LAYER ===== */
+    .stage-3d {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .stage-3d::before {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(82,244,255,.18), transparent 24%),
+        radial-gradient(circle at 78% 18%, rgba(24,213,255,.12), transparent 25%),
+        radial-gradient(circle at 52% 78%, rgba(49,255,176,.12), transparent 24%);
+      filter: blur(8px);
+      animation: nebulaMove 12s ease-in-out infinite alternate;
+    }
+
+    .float-3d {
+      position: absolute;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 34px rgba(82,244,255,.22));
+      opacity: .72;
+    }
+
+    .shape-cube {
+      width: 120px;
+      height: 120px;
+      left: 7vw;
+      top: 20vh;
+      animation: shapeOrbitA 12s ease-in-out infinite;
+    }
+
+    .shape-cube span,
+    .shape-prism span {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(82,244,255,.25);
+      background: linear-gradient(135deg, rgba(82,244,255,.08), rgba(139,92,246,.05));
+      box-shadow: inset 0 0 28px rgba(82,244,255,.06);
+    }
+
+    .shape-cube span:nth-child(1) { transform: translateZ(60px); }
+    .shape-cube span:nth-child(2) { transform: rotateY(90deg) translateZ(60px); }
+    .shape-cube span:nth-child(3) { transform: rotateX(90deg) translateZ(60px); }
+
+    .shape-ring {
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      top: 15vh;
+      border: 1px solid rgba(49,255,176,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(49,255,176,.08), inset 0 0 60px rgba(49,255,176,.05);
+      animation: shapeOrbitB 16s linear infinite;
+    }
+
+    .shape-ring::before,
+    .shape-ring::after {
+      content: '';
+      position: absolute;
+      inset: 38px;
+      border: 1px solid rgba(82,244,255,.16);
+      border-radius: 50%;
+      transform: rotateX(68deg);
+    }
+
+    .shape-ring::after { inset: 78px; border-color: rgba(24,213,255,.14); transform: rotateY(70deg); }
+
+    .shape-prism {
+      width: 96px;
+      height: 96px;
+      right: 12vw;
+      bottom: 18vh;
+      animation: shapeOrbitC 10s ease-in-out infinite;
+    }
+
+    .shape-prism span:nth-child(1) { transform: translateZ(48px) rotate(45deg); }
+    .shape-prism span:nth-child(2) { transform: rotateY(70deg) translateZ(48px) rotate(45deg); }
+    .shape-prism span:nth-child(3) { transform: rotateX(70deg) translateZ(48px) rotate(45deg); }
+
+    @keyframes nebulaMove {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+
+    @keyframes shapeOrbitA {
+      0%,100% { transform: translate3d(0,0,0) rotateX(-18deg) rotateY(28deg) rotateZ(0); }
+      50% { transform: translate3d(28px,-38px,120px) rotateX(34deg) rotateY(160deg) rotateZ(18deg); }
+    }
+
+    @keyframes shapeOrbitB {
+      to { transform: rotateX(68deg) rotateY(0deg) rotateZ(360deg); }
+    }
+
+    @keyframes shapeOrbitC {
+      0%,100% { transform: translate3d(0,0,80px) rotateX(18deg) rotateY(-24deg); }
+      50% { transform: translate3d(-34px,32px,180px) rotateX(120deg) rotateY(64deg); }
+    }
+
+    section {
+      transform-style: preserve-3d;
+      perspective: 1300px;
+    }
+
+    .hero-grid,
+    .cards,
+    .split,
+    .process,
+    .proof-grid,
+    .cta-box,
+    .big-panel,
+    .service-card,
+    .process-card,
+    .proof-card {
+      transform-style: preserve-3d;
+    }
+
+    .service-card,
+    .process-card,
+    .proof-card,
+    .big-panel,
+    .cta-box {
+      transform: translateZ(0) rotateX(0) rotateY(0);
+      box-shadow: 0 24px 70px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.03) inset;
+    }
+
+    .service-card::after,
+    .process-card::after,
+    .proof-card::after,
+    .big-panel::after,
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(82,244,255,.20), transparent 34%);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .service-card:hover::after,
+    .process-card:hover::after,
+    .proof-card:hover::after,
+    .big-panel:hover::after,
+    .cta-box:hover::after { opacity: 1; }
+
+    .service-card:hover,
+    .process-card:hover,
+    .proof-card:hover {
+      transform: translateY(-10px) translateZ(42px) rotateX(4deg) rotateY(-4deg);
+      box-shadow: 0 34px 90px rgba(0,0,0,.42), 0 0 34px rgba(82,244,255,.14);
+    }
+
+    .icon,
+    .step-number,
+    .metric,
+    .feature,
+    .trust-pill,
+    .tag {
+      transform: translateZ(22px);
+    }
+
+    .hero-card {
+      animation: heroBreath 5.5s ease-in-out infinite;
+    }
+
+    @keyframes heroBreath {
+      0%,100% { box-shadow: var(--shadow), 0 0 0 rgba(82,244,255,0); }
+      50% { box-shadow: var(--shadow), 0 0 70px rgba(82,244,255,.16); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 42px, -90px) scale(.94) rotateX(8deg);
+      filter: blur(6px);
+      transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translate3d(0,0,0) scale(1) rotateX(0) rotateY(0);
+      filter: blur(0);
+    }
+
+    .zoom-in { transform: translate3d(0, 36px, -180px) scale(.82) rotateX(10deg); }
+    .zoom-out { transform: translate3d(0, -26px, 180px) scale(1.12) rotateX(-8deg); }
+    .rotate-in { transform: translate3d(0, 42px, -120px) scale(.92) rotateY(-16deg); }
+    .slide-depth { transform: translate3d(-70px, 30px, -160px) scale(.90) rotateY(12deg); }
+
+    .zoom-in.show,
+    .zoom-out.show,
+    .rotate-in.show,
+    .slide-depth.show {
+      transform: translate3d(0,0,0) scale(1) rotateX(0) rotateY(0);
+    }
+
+    .depth-section {
+      position: relative;
+    }
+
+    .depth-section::before {
+      content: '';
+      position: absolute;
+      inset: 38px auto auto 50%;
+      width: min(680px, 80vw);
+      height: 220px;
+      transform: translateX(-50%) translateZ(-80px);
+      background: radial-gradient(circle, rgba(82,244,255,.12), transparent 68%);
+      filter: blur(18px);
+      pointer-events: none;
+      opacity: .8;
+    }
+
+    .parallax-layer {
+      transition: transform .18s ease-out;
+    }
+
+    @media (max-width: 760px) {
+      .stage-3d { opacity: .45; }
+      .shape-cube { width: 80px; height: 80px; }
+      .shape-cube span:nth-child(1) { transform: translateZ(40px); }
+      .shape-cube span:nth-child(2) { transform: rotateY(90deg) translateZ(40px); }
+      .shape-cube span:nth-child(3) { transform: rotateX(90deg) translateZ(40px); }
+      .shape-ring { width: 220px; height: 220px; }
+      .reveal, .zoom-in, .zoom-out, .rotate-in, .slide-depth { transform: translateY(24px) scale(.98); filter: blur(3px); }
+    }
+
+  
+
+    /* ===== Professional aqua refinement ===== */
+    header {
+      background: rgba(5,7,17,.54);
+    }
+
+    .header-shell {
+      justify-content: center;
+    }
+
+    .header-shell .brand-lockup,
+    .header-shell > .btn {
+      display: none !important;
+    }
+
+    .nav-center {
+      background: rgba(255,255,255,.055);
+      border-color: rgba(82,244,255,.13);
+      box-shadow: 0 10px 32px rgba(0,0,0,.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e9bff, #52f4ff);
+      color: #031018;
+      box-shadow: 0 20px 50px rgba(82,244,255,.18);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4fb6ff, #8ffaff);
+      color: #031018;
+    }
+
+    .hero {
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-bg-logo {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(620px, 78vw);
+      aspect-ratio: 1;
+      transform: translate3d(-50%, -50%, -180px) rotateX(62deg) rotateZ(-16deg);
+      transform-style: preserve-3d;
+      z-index: -1;
+      opacity: .13;
+      pointer-events: none;
+      filter: drop-shadow(0 0 60px rgba(82,244,255,.30));
+      animation: heroLogo3d 7s ease-in-out infinite;
+    }
+
+    .hero-bg-logo::before {
+      content: '';
+      position: absolute;
+      inset: -22px;
+      border-radius: 34px;
+      background: radial-gradient(circle, rgba(82,244,255,.22), transparent 62%);
+      filter: blur(16px);
+      transform: translateZ(-60px);
+    }
+
+    .hero-bg-logo img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 40px;
+      transform: translateZ(80px);
+      opacity: .95;
+      filter: saturate(1.1) contrast(1.06);
+    }
+
+    .hero-bg-logo .logo-depth {
+      position: absolute;
+      inset: 7%;
+      border-radius: 36px;
+      border: 1px solid rgba(82,244,255,.20);
+      transform: translateZ(18px);
+      box-shadow: inset 0 0 40px rgba(82,244,255,.08), 0 0 50px rgba(82,244,255,.10);
+    }
+
+    @keyframes heroLogo3d {
+      0%,100% { transform: translate3d(-50%, -50%, -180px) rotateX(62deg) rotateZ(-16deg) translateY(0); opacity: .12; }
+      50% { transform: translate3d(-50%, -53%, -160px) rotateX(58deg) rotateZ(-10deg) translateY(-18px); opacity: .18; }
+    }
+
+    .scene-orb {
+      background: radial-gradient(circle at 32% 28%, #fff, #8ffaff 12%, #1e9bff 34%, #52f4ff 62%, rgba(82,244,255,.20) 72%, transparent 74%);
+    }
+
+    .shape-ring::after {
+      border-color: rgba(82,244,255,.16);
+    }
+
+    .proof-card {
+      background: linear-gradient(180deg, rgba(82,244,255,.075), rgba(255,255,255,.04));
+    }
+
+  
+
+    /* ===== Final polish: transparent logo, stable 3D, mobile ===== */
+    .hero-bg-logo {
+      width: min(860px, 118vw);
+      top: 43%;
+      opacity: .22;
+      filter: drop-shadow(0 0 72px rgba(82,244,255,.38));
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .hero-bg-logo img {
+      object-fit: contain;
+      border-radius: 0;
+      filter: saturate(1.12) contrast(1.08) brightness(1.03);
+    }
+
+    .hero-bg-logo .logo-depth {
+      inset: 14%;
+      border-radius: 48px;
+      border-color: rgba(82,244,255,.16);
+    }
+
+    .hero:not(:hover) .hero-bg-logo {
+      opacity: .20;
+    }
+
+    .scene-3d,
+    .scene-3d * {
+      pointer-events: none;
+    }
+
+    .glass-panel,
+    .mini-panel,
+    .panel-main {
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .mini-panel {
+      transition: none !important;
+    }
+
+    .panel-main {
+      transition: none !important;
+    }
+
+    .hero-card {
+      will-change: box-shadow;
+    }
+
+    .service-card,
+    .process-card,
+    .proof-card,
+    .big-panel,
+    .cta-box {
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+
+    @media (max-width: 950px) {
+      .hero-bg-logo {
+        width: min(720px, 135vw);
+        top: 34%;
+        opacity: .12;
+        transform: translate3d(-50%, -50%, -220px) rotateX(64deg) rotateZ(-14deg);
+      }
+
+      .hero-grid {
+        gap: 38px;
+      }
+
+      .hero-card {
+        min-height: 560px;
+      }
+
+      .scene-orb {
+        width: 180px;
+        height: 180px;
+      }
+
+      .ring-1 {
+        width: 270px;
+        height: 270px;
+        margin-left: -135px;
+        margin-top: -135px;
+      }
+
+      .ring-2 {
+        width: 330px;
+        height: 330px;
+        margin-left: -165px;
+        margin-top: -165px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        background:
+          radial-gradient(circle at 50% 0%, rgba(82,244,255,.20), transparent 34%),
+          linear-gradient(180deg, #050711 0%, #080d1a 52%, #050711 100%);
+      }
+
+      .container {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .header-shell {
+        padding: 0;
+        justify-content: center;
+      }
+
+      .nav-center {
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+      }
+
+      .nav-center::-webkit-scrollbar { display: none; }
+
+      .nav-center a {
+        white-space: nowrap;
+        padding: 9px 11px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 46px 0 34px;
+      }
+
+      .hero-bg-logo {
+        width: 150vw;
+        top: 20%;
+        opacity: .10;
+        transform: translate3d(-50%, -50%, -260px) rotateX(68deg) rotateZ(-12deg);
+      }
+
+      .hero-copy {
+        text-align: left;
+      }
+
+      h1 {
+        font-size: clamp(40px, 13vw, 58px);
+        line-height: .97;
+        letter-spacing: -2.2px;
+      }
+
+      .hero p {
+        font-size: 16px;
+        line-height: 1.62;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero-actions .btn,
+      .floating {
+        min-height: 54px;
+        font-size: 14px;
+      }
+
+      .trust-row {
+        gap: 8px;
+      }
+
+      .trust-pill {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .hero-card {
+        min-height: 560px;
+        border-radius: 26px;
+      }
+
+      .scene-3d {
+        inset: 12px;
+        border-radius: 22px;
+      }
+
+      .scene-orb {
+        width: 154px;
+        height: 154px;
+        top: 38%;
+      }
+
+      .ring-1 {
+        width: 230px;
+        height: 230px;
+        margin-left: -115px;
+        margin-top: -115px;
+        top: 38%;
+      }
+
+      .ring-2 {
+        width: 285px;
+        height: 285px;
+        margin-left: -142px;
+        margin-top: -142px;
+        top: 38%;
+      }
+
+      .mini-panel {
+        width: 118px;
+        padding: 11px;
+        font-size: 14px;
+      }
+
+      .mini-1 { left: 18px; top: 24px; }
+      .mini-2 { right: 18px; top: 72px; }
+      .mini-3 { left: 24px; top: 195px; }
+
+      .cube {
+        width: 54px;
+        height: 54px;
+        right: 46px;
+        bottom: 190px;
+      }
+
+      .cube span:nth-child(1) { transform: translateZ(27px); }
+      .cube span:nth-child(2) { transform: rotateY(90deg) translateZ(27px); }
+      .cube span:nth-child(3) { transform: rotateX(90deg) translateZ(27px); }
+
+      .panel-main {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .panel-main strong {
+        font-size: 23px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .cards,
+      .process,
+      .proof-grid {
+        gap: 14px;
+      }
+
+      .service-card,
+      .process-card,
+      .proof-card,
+      .big-panel,
+      .cta-box {
+        transform: none !important;
+      }
+
+      .reveal,
+      .zoom-in,
+      .zoom-out,
+      .rotate-in,
+      .slide-depth {
+        transform: translateY(20px) scale(.98);
+        filter: blur(2px);
+      }
+
+      .reveal.show,
+      .zoom-in.show,
+      .zoom-out.show,
+      .rotate-in.show,
+      .slide-depth.show {
+        transform: translateY(0) scale(1) !important;
+        filter: blur(0);
+      }
+    }
+
+  
+
+    /* ===== Hero logo focus pass ===== */
+    .hero-bg-logo {
+      width: min(980px, 105vw) !important;
+      top: 49% !important;
+      left: 64% !important;
+      opacity: .42 !important;
+      transform: translate3d(-50%, -50%, -90px) rotateX(58deg) rotateZ(-13deg) !important;
+      filter: drop-shadow(0 0 38px rgba(82,244,255,.55)) drop-shadow(0 34px 80px rgba(0,0,0,.48)) !important;
+      mix-blend-mode: screen;
+    }
+
+    .hero-bg-logo::before {
+      inset: -10px !important;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(82,244,255,.30), transparent 58%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.14), transparent 42%) !important;
+      filter: blur(10px) !important;
+      transform: translateZ(-80px) !important;
+    }
+
+    .hero-bg-logo::after {
+      content: '';
+      position: absolute;
+      inset: 18%;
+      border-radius: 46px;
+      border: 1px solid rgba(82,244,255,.22);
+      box-shadow: 0 0 80px rgba(82,244,255,.16), inset 0 0 60px rgba(82,244,255,.08);
+      transform: translateZ(34px);
+    }
+
+    .hero-bg-logo img {
+      opacity: 1 !important;
+      filter: saturate(1.25) contrast(1.22) brightness(1.18) !important;
+      transform: translateZ(115px) !important;
+    }
+
+    .hero-bg-logo .logo-depth {
+      border-color: rgba(82,244,255,.34) !important;
+      box-shadow: inset 0 0 55px rgba(82,244,255,.12), 0 0 80px rgba(82,244,255,.16) !important;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy::before {
+      content: '';
+      position: absolute;
+      inset: -36px -22px -30px -28px;
+      z-index: -1;
+      background: radial-gradient(circle at 35% 45%, rgba(5,7,17,.84), rgba(5,7,17,.58) 48%, transparent 74%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 3;
+    }
+
+    @keyframes heroLogo3d {
+      0%,100% { transform: translate3d(-50%, -50%, -90px) rotateX(58deg) rotateZ(-13deg) translateY(0) !important; opacity: .38; }
+      50% { transform: translate3d(-50%, -53%, -70px) rotateX(54deg) rotateZ(-8deg) translateY(-16px) !important; opacity: .48; }
+    }
+
+    @media (max-width: 950px) {
+      .hero-bg-logo {
+        width: min(860px, 130vw) !important;
+        left: 50% !important;
+        top: 30% !important;
+        opacity: .26 !important;
+        transform: translate3d(-50%, -50%, -120px) rotateX(62deg) rotateZ(-12deg) !important;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero-bg-logo {
+        width: 165vw !important;
+        left: 50% !important;
+        top: 18% !important;
+        opacity: .18 !important;
+        transform: translate3d(-50%, -50%, -160px) rotateX(66deg) rotateZ(-10deg) !important;
+        filter: drop-shadow(0 0 28px rgba(82,244,255,.45)) !important;
+      }
+
+      .hero-copy::before {
+        inset: -24px -14px -24px -14px;
+        background: radial-gradient(circle at 35% 38%, rgba(5,7,17,.88), rgba(5,7,17,.66) 52%, transparent 78%);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="stage-3d" aria-hidden="true">
+    <div class="float-3d shape-cube"><span></span><span></span><span></span></div>
+    <div class="float-3d shape-ring"></div>
+    <div class="float-3d shape-prism"><span></span><span></span><span></span></div>
+  </div>
+  <header>
+    <div class="container nav">
+      <div class="header-shell">
+        <nav>
+          <ul class="nav-center">
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#ia">IA para empresas</a></li>
+            <li><a href="#processo">Processo</a></li>
+            <li><a href="#provas">Clientes</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg-logo" aria-hidden="true"><span class="logo-depth"></span><img src="assets/logo-axion-transparent.png" alt="" /></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse-dot"></span> Agência de sistemas, IA e automação</div>
+          <h1>Criamos o sistema que sua empresa precisa para <span class="gradient-text">vender, operar e escalar.</span></h1>
+          <p>A Axion Systems desenvolve plataformas, SaaS, CRMs, ERPs, lojas, automações e funcionários de IA sob medida para empresas que querem transformar processos manuais em tecnologia real.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/555499508207?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Axion%20Systems%20e%20gostaria%20de%20desenvolver%20meu%20pr%C3%B3prio%20sistema.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Quero meu sistema</a>
+            <a class="btn" href="#servicos">Ver soluções</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-pill">SaaS e Micro SaaS</span>
+            <span class="trust-pill">CRM / ERP sob medida</span>
+            <span class="trust-pill">IA no WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" id="heroCard">
+          <div class="scene-3d">
+            <div class="scene-ring ring-1"></div>
+            <div class="scene-ring ring-2"></div>
+            <div class="scene-orb"></div>
+            <div class="glass-panel mini-panel mini-1">24h<small>IA ativa</small></div>
+            <div class="glass-panel mini-panel mini-2">CRM<small>Funil e dados</small></div>
+            <div class="glass-panel mini-panel mini-3">API<small>Integrações</small></div>
+            <div class="cube"><span></span><span></span><span></span></div>
+            <div class="glass-panel panel-main"><strong>Arquitetura digital sob medida</strong><span>Sistemas, automações e IA conectados para vender, atender e gerenciar sua operação com mais velocidade.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="depth-section">
+      <div class="container">
+        <div class="section-head center reveal"><h2>O que a Axion Systems cria</h2><p>Do front-end de alta conversão ao back-end operacional: criamos soluções digitais completas para empresas modernas.</p></div>
+        <div class="cards">
+          <article class="service-card reveal"><div class="icon">SaaS</div><h3>SaaS e Micro SaaS</h3><p>Produtos digitais com login, planos, pagamentos, dashboards e operação escalável.</p></article>
+          <article class="service-card reveal"><div class="icon">CRM</div><h3>CRM sob medida</h3><p>Funis, leads, clientes, tarefas, relatórios e processos adaptados ao seu comercial.</p></article>
+          <article class="service-card reveal"><div class="icon">ERP</div><h3>ERP e gestão</h3><p>Controle interno, financeiro, estoque, pedidos, operação e indicadores.</p></article>
+          <article class="service-card reveal"><div class="icon">IA</div><h3>Chatbots com IA</h3><p>Atendimento, triagem, suporte e vendas com IA conectada ao WhatsApp e APIs.</p></article>
+          <article class="service-card reveal"><div class="icon">WEB</div><h3>Aplicativos Web</h3><p>Sistemas acessíveis pelo navegador, responsivos, rápidos e preparados para uso real.</p></article>
+          <article class="service-card reveal"><div class="icon">LP</div><h3>Landing Pages</h3><p>Páginas profissionais, rápidas, animadas e focadas em conversão.</p></article>
+          <article class="service-card reveal"><div class="icon">EDU</div><h3>Plataformas de cursos</h3><p>Área de membros, aulas, progresso, pagamentos e gestão de alunos.</p></article>
+          <article class="service-card reveal"><div class="icon">MKT</div><h3>Marketplaces</h3><p>Ambientes multi-vendedor, catálogos, pedidos e painéis administrativos.</p></article>
+          <article class="service-card reveal"><div class="icon">API</div><h3>Automações e integrações</h3><p>Fluxos automáticos conectando CRM, planilhas, sistemas, APIs e equipes.</p></article>
+        </div>
+
+        <div class="marquee-wrap reveal"><div class="marquee">
+          <span class="tag">ChatBOTs com IA</span><span class="tag">Plataformas de Cursos</span><span class="tag">Marketplaces</span><span class="tag">Recorrência</span><span class="tag">Shopify</span><span class="tag">NuvemShop</span><span class="tag">Lojas Custom</span><span class="tag">Delivery</span><span class="tag">White-label</span><span class="tag">CRM</span><span class="tag">ERP</span><span class="tag">SaaS</span>
+          <span class="tag">ChatBOTs com IA</span><span class="tag">Plataformas de Cursos</span><span class="tag">Marketplaces</span><span class="tag">Recorrência</span><span class="tag">Shopify</span><span class="tag">NuvemShop</span><span class="tag">Lojas Custom</span><span class="tag">Delivery</span><span class="tag">White-label</span><span class="tag">CRM</span><span class="tag">ERP</span><span class="tag">SaaS</span>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="ia" class="depth-section">
+      <div class="container split">
+        <div class="section-head reveal"><h2>IA aplicada no ponto certo da operação.</h2><p>Não criamos “IA por hype”. Criamos fluxos inteligentes que atendem, qualificam, analisam dados, executam tarefas e conectam sistemas para gerar resultado real.</p><br><a class="btn btn-primary" href="https://wa.me/555499508207?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Axion%20Systems%20e%20gostaria%20de%20desenvolver%20meu%20pr%C3%B3prio%20sistema.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Desenvolver minha IA</a></div>
+        <div class="big-panel reveal"><div class="feature-list">
+          <div class="feature"><span class="check">✓</span><span><strong>Funcionário de IA 24h no WhatsApp</strong><br>Atende, responde dúvidas, coleta dados e direciona oportunidades.</span></div>
+          <div class="feature"><span class="check">✓</span><span><strong>IA para qualificação de leads</strong><br>Classifica intenção, urgência, perfil e potencial comercial.</span></div>
+          <div class="feature"><span class="check">✓</span><span><strong>IA para análise de dados</strong><br>Resume relatórios, identifica padrões e transforma dados em decisões.</span></div>
+          <div class="feature"><span class="check">✓</span><span><strong>Automações de processos repetitivos</strong><br>Menos tarefas manuais e mais processos rodando em background.</span></div>
+          <div class="feature"><span class="check">✓</span><span><strong>IA conectada com CRM e APIs</strong><br>Integração com ferramentas, bancos de dados, planilhas e sistemas próprios.</span></div>
+          <div class="feature"><span class="check">✓</span><span><strong>IA personalizada sob medida</strong><br>Criada para seu nicho, sua oferta, seu tom de voz e seu processo.</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="processo" class="depth-section">
+      <div class="container"><div class="section-head center reveal"><h2>Como tiramos sua ideia do papel</h2><p>Um processo direto para transformar necessidade de negócio em sistema funcionando.</p></div>
+        <div class="process">
+          <article class="process-card reveal"><div class="step-number">01</div><h3>Diagnóstico</h3><p>Entendemos sua empresa, gargalos, oferta, operação e oportunidades de automação.</p></article>
+          <article class="process-card reveal"><div class="step-number">02</div><h3>Arquitetura</h3><p>Desenhamos fluxos, telas, integrações, banco de dados e experiência do usuário.</p></article>
+          <article class="process-card reveal"><div class="step-number">03</div><h3>Desenvolvimento</h3><p>Criamos a solução com design limpo, tecnologia sólida e foco em performance.</p></article>
+          <article class="process-card reveal"><div class="step-number">04</div><h3>Evolução</h3><p>Publicamos, monitoramos e melhoramos o sistema com base em uso real.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="provas" class="depth-section"><div class="container"><div class="section-head center reveal"><h2>O que nossos clientes falam de nós</h2><p>Depoimentos, percepções e resultados de empresas que usam tecnologia para vender melhor, automatizar processos e escalar operação.</p></div>
+      <div class="proof-grid">
+        <article class="proof-card reveal"><div class="stars">★★★★★</div><p>“A automação reduziu horas de atendimento manual e organizou nossos leads em um funil muito mais claro.”</p><div class="person"><span class="avatar">C</span><span>Cliente de serviços <small style="display:block;color:var(--muted);font-weight:600">CRM + automação</small></span></div></article>
+        <article class="proof-card reveal"><div class="stars">★★★★★</div><p>“Saímos de planilhas para um sistema próprio com dashboard, recorrência e área do cliente.”</p><div class="person"><span class="avatar">E</span><span>Empresa digital <small style="display:block;color:var(--muted);font-weight:600">Plataforma web</small></span></div></article>
+        <article class="proof-card reveal"><div class="stars">★★★★★</div><p>“A IA no WhatsApp ajudou a responder rápido e qualificar melhor antes do comercial entrar.”</p><div class="person"><span class="avatar">V</span><span>Operação comercial <small style="display:block;color:var(--muted);font-weight:600">IA no WhatsApp</small></span></div></article>
+      </div>
+    </div></section>
+
+    <section class="cta"><div class="container"><div class="cta-box reveal"><h2>Quer criar seu próprio sistema, plataforma ou funcionário de IA?</h2><p>Fale com a Axion Systems e vamos desenhar uma solução sob medida para sua empresa vender mais, automatizar tarefas e operar com mais inteligência.</p><a class="btn btn-primary" href="https://wa.me/555499508207?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Axion%20Systems%20e%20gostaria%20de%20desenvolver%20meu%20pr%C3%B3prio%20sistema.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div></section>
+  </main>
+
+  <a class="btn btn-primary floating" href="https://wa.me/555499508207?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Axion%20Systems%20e%20gostaria%20de%20desenvolver%20meu%20pr%C3%B3prio%20sistema.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">WhatsApp</a>
+
+  <footer><div class="container footer-row"><a class="brand" href="#top"><img src="assets/logo-axion-transparent.png" alt="Logo Axion Systems"><span>Axion Systems <small>AI • Systems • Automation</small></span></a><span>© 2026 Axion Systems. Sistemas, IA e automações sob medida.</span></div></footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const revealFx = ['zoom-in', 'zoom-out', 'rotate-in', 'slide-depth'];
+    reveals.forEach((el, index) => el.classList.add(revealFx[index % revealFx.length]));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        } else {
+          entry.target.classList.remove('show');
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '-4% 0px -4% 0px' });
+    reveals.forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('.service-card, .process-card, .proof-card, .big-panel, .cta-box').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - .5) * 10;
+        const y = ((event.clientY - rect.top) / rect.height - .5) * -10;
+        card.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width) * 100 + '%');
+        card.style.setProperty('--my', ((event.clientY - rect.top) / rect.height) * 100 + '%');
+        card.style.transform = 'translateY(-8px) translateZ(50px) rotateX(' + y + 'deg) rotateY(' + x + 'deg)';
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      document.querySelectorAll('.float-3d').forEach((el, index) => {
+        const speed = (index + 1) * .035;
+        el.style.translate = '0 ' + (y * speed) + 'px ' + (index * 20) + 'px';
+      });
+    }, { passive: true });
+
+  </script>
+</body>
+</html>
